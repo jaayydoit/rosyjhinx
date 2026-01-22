@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Jhennick</title>
+
+  <!-- Google Fonts -->
+  <link href="css/css.css" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <div class="leaf" style="left:10%">🍃</div>
+  <div class="leaf" style="left:50%; animation-delay:3s">🌿</div>
+  <div class="leaf" style="left:80%; animation-delay:6s">🍃</div>
+
+  <section class="hero">
+    <h1>Happy Birthday, <span>Jhennick</span>!</h1>
+    <p>An apothecary’s wish brewed just for you 🌿</p>
+    <div class="maomao">
+      
+    </div>
+  </section>
+
+  <section>
+    <h2>🍵 Whisk the Matcha</h2>
+    <p>Click until it foams!</p>
+    <div class="matcha-bowl" id="bowl">
+      <div class="foam" id="foam"></div>
+    </div>
+    <p id="matcha-msg"></p>
+  </section>
+
+  <section>
+    <h2> The Apothecary's Drawers</h2>
+    <div class="drawers">
+      <div class="drawer">Drawer 1<span>walang laman</span></div>
+      <div class="drawer">Drawer 2<span>wala ulit laman</span></div>
+      <div class="drawer">Drawer 3<span>wala nanamang laman</span></div>
+      <div class="drawer">Drawer 4<span>mwa</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>☠️ Mao Mao’s Curiosity</h2>
+    <button class="poison-btn" id="poisonBtn">Test for Poison</button>
+  </section>
+
+  <script>
+    /* MATCHA */
+    let whiskCount = 0;
+    const bowl = document.getElementById('bowl');
+    const foam = document.getElementById('foam');
+    const msg = document.getElementById('matcha-msg');
+
+    bowl.addEventListener('click', () => {
+      whiskCount++;
+      foam.style.bottom = `-${100 - whiskCount * 15}%`;
+      if (whiskCount >= 7) {
+        msg.textContent = "✨ Happy Birthday! Your matcha is perfect!";
+      }
+    });
+
+    /* DRAWERS */
+    document.querySelectorAll('.drawer').forEach(drawer => {
+      drawer.addEventListener('click', () => drawer.classList.toggle('open'));
+    });
+
+    /* POISON TEST */
+    document.getElementById('poisonBtn').addEventListener('click', () => {
+
+      for (let i = 0; i < 20; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.textContent = Math.random() > 0.5 ? '🍃' : '🌿';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+      }
+
+      const safe = Math.random() > 0.4;
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+
+      popup.innerHTML = `
+        <div class="popup-content">
+          <h3>${safe ? '✔ Safe!' : ' Suspicious!'}</h3>
+          <p>${safe ? 'Mao Mao approves 🍵' : 'Further testing required… '}</p>
+          <button>Close</button>
+        </div>
+      `;
+
+      popup.querySelector('button').onclick = () => popup.remove();
+      document.body.appendChild(popup);
+    });
+  </script>
+
+</body>
+</html>
